@@ -1,87 +1,30 @@
-import os
-import tensorflow as tf
-from tensorflow.keras.preprocessing.image import ImageDataGenerator
-import matplotlib.pyplot as plt
+"""Train a binary CNN on local images, or run a synthetic smoke test."""
+import argparse
+from pathlib import Path
+from src.classifier import ROOT, train
 
-# Hide unnecessary warnings
-import warnings
-warnings.filterwarnings("ignore")
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", type=Path, default=ROOT / "dataset")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--epochs", type=int)
+    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--smoke", action="store_true", help="Generate and train on synthetic shapes, not cats/dogs.")
+    args = parser.parse_args()
+    if args.batch_size < 1 or (args.epochs is not None and args.epochs < 1):
+        parser.error("Epochs and batch size must be positive.")
+    data = args.dataset
+    output = args.output or ROOT / "artifacts" / ("smoke" if args.smoke else "model")
+    if args.smoke:
+        from src.demo_data import generate
+        data = generate(ROOT / "artifacts" / "smoke_data")
+        generate(ROOT / "artifacts" / "smoke_examples", count=2, seed=43)
+    try:
+        metadata = train(data, output, args.epochs or (3 if args.smoke else 5), args.batch_size, args.smoke)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
+    print(f"Saved model, class labels, metrics and charts to {output}")
+    print(metadata["scope"])
 
-# Dataset path
-dataset_path = "dataset"
-
-# ✅ Step 1: Check if dataset exists
-if not os.path.exists(dataset_path):
-    print("❌ Dataset folder not found! Make sure 'dataset/cats' and 'dataset/dogs' exist.")
-    exit()
-
-# ✅ Step 2: Image Preprocessing
-datagen = ImageDataGenerator(
-    rescale=1./255,
-    validation_split=0.2  # 80% training, 20% validation
-)
-
-train_data = datagen.flow_from_directory(
-    dataset_path,
-    target_size=(150, 150),
-    batch_size=10,
-    class_mode='binary',
-    subset='training'
-)
-
-val_data = datagen.flow_from_directory(
-    dataset_path,
-    target_size=(150, 150),
-    batch_size=10,
-    class_mode='binary',
-    subset='validation'
-)
-
-# ✅ Step 3: CNN Model
-model = tf.keras.models.Sequential([
-    tf.keras.layers.Conv2D(32, (3, 3), activation='relu', input_shape=(150, 150, 3)),
-    tf.keras.layers.MaxPooling2D(2, 2),
-    tf.keras.layers.Conv2D(64, (3, 3), activation='relu'),
-    tf.keras.layers.MaxPooling2D(2, 2),
-    tf.keras.layers.Flatten(),
-    tf.keras.layers.Dense(128, activation='relu'),
-    tf.keras.layers.Dense(1, activation='sigmoid')  # Binary classification
-])
-
-model.compile(optimizer='adam',
-              loss='binary_crossentropy',
-              metrics=['accuracy'])
-
-# ✅ Step 4: Train the Model
-history = model.fit(
-    train_data,
-    validation_data=val_data,
-    epochs=5
-)
-
-
-os.makedirs("model", exist_ok=True)
-model.save("model/cat_dog_classifier.h5")
-print("✅ Model saved successfully in 'model/' folder!")
-
-# ✅ Step 6: Plot Training & Validation Graphs
-plt.figure(figsize=(12, 5))
-
-plt.subplot(1, 2, 1)
-plt.plot(history.history['accuracy'], label='Training Accuracy')
-plt.plot(history.history['val_accuracy'], label='Validation Accuracy')
-plt.title('Model Accuracy')
-plt.xlabel('Epochs')
-plt.ylabel('Accuracy')
-plt.legend()
-
-plt.subplot(1, 2, 2)
-plt.plot(history.history['loss'], label='Training Loss')
-plt.plot(history.history['val_loss'], label='Validation Loss')
-plt.title('Model Loss')
-plt.xlabel('Epochs')
-plt.ylabel('Loss')
-plt.legend()
-
-plt.show()
+if __name__ == "__main__":
+    main()

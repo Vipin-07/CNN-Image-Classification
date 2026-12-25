@@ -1,132 +1,94 @@
-# 🐱🐶 CNN Image Classification (Cat vs Dog)
+# CNN Image Classification
 
-A deep learning project that classifies images into **Cat** and **Dog** categories using **Convolutional Neural Networks (CNN)**.
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.19-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/) [![CNN smoke test](https://github.com/Vipin-07/CNN-Image-Classification/actions/workflows/smoke.yml/badge.svg)](https://github.com/Vipin-07/CNN-Image-Classification/actions/workflows/smoke.yml)
 
----
+A compact computer vision project by **Vipin Bhardwaj** demonstrating binary image classification with a convolutional neural network (CNN). The pipeline supports training on labeled local images (such as cats and dogs), exporting a model and learning curves, and predicting on new images.
 
-## 📌 Project Overview
+![CNN architecture](docs/architecture.svg)
 
-This project is built using CNN architecture to perform binary image classification.  
-The model is trained on a Cat vs Dog dataset and predicts whether the input image belongs to a cat or a dog.
+[Download source ZIP](https://github.com/Vipin-07/CNN-Image-Classification/archive/refs/heads/main.zip) · [Portfolio](https://vipin-07.github.io/Vipin-portfolio/)
 
-This project demonstrates:
+## What it demonstrates
 
-- Image preprocessing
-- Model training using CNN
-- Prediction on custom images
-- Performance visualization using graphs
+- Image resizing and normalization with consistent training and prediction preprocessing.
+- Two convolutional blocks with max pooling, global average pooling, and a sigmoid output.
+- Reproducible train/validation split with a fixed seed.
+- Model export in the portable Keras format, class-label metadata and saved accuracy/loss charts.
+- Command-line prediction for custom images without needing the original training dataset.
+- A self-contained smoke test using generated circles and squares, with no dataset download required.
 
----
+## Quick start
 
-## 🚀 Features
+Install Python 3.12, then clone or extract the ZIP. A virtual environment is recommended.
 
-✅ Binary image classification  
-✅ Image preprocessing and normalization  
-✅ CNN model training  
-✅ Prediction system for new images  
-✅ Accuracy and loss visualization  
+```bash
+git clone https://github.com/Vipin-07/CNN-Image-Classification.git
+cd CNN-Image-Classification
+python -m venv .venv
+```
 
----
+Activate: `.venv\Scripts\Activate.ps1` on Windows PowerShell, or `source .venv/bin/activate` on macOS/Linux.
 
-## 🛠 Technologies Used
+```bash
+python -m pip install -r requirements.txt
+python main.py --smoke
+python -m unittest discover -s tests
+```
 
-- Python  
-- TensorFlow / Keras  
-- NumPy  
-- Matplotlib  
-- OpenCV  
+The smoke test trains a small CNN on generated **shapes**, verifies model export and classification, and writes its learning curves. Its metrics are **not cat/dog accuracy**.
 
----
+To predict a separately generated demo image:
 
-## 📂 Project Structure
+```bash
+python predict.py artifacts/smoke_examples/circles/000.png --model-dir artifacts/smoke
+```
+
+## Train on cats and dogs
+
+Add your own licensed images in two separate folders (at least five per class for the split; substantially more for meaningful training).
 
 ```text
-CNN-Image-Classification/
-├── graphs/
-├── .gitignore
-├── README.md
-├── main.py
-├── predict.py
-├── requirements.txt
+dataset/
+├── cats/
+│   ├── cat001.jpg
+│   └── ...
+└── dogs/
+    ├── dog001.jpg
+    └── ...
 ```
-
----
-
-## 📊 Model Performance
-
-- Training Accuracy: **90%+**
-- Model Type: **Convolutional Neural Network (CNN)**
-
-The model achieved strong accuracy in classifying cat and dog images.
-
----
-
-## 📈 Results
-
-The `graphs/` folder contains:
-
-- Training Accuracy Graph
-- Validation Accuracy Graph
-- Loss Graph
-
-These graphs help analyze the model performance.
-
----
-
-## ⚙ Installation
-
-Clone the repository:
 
 ```bash
-git clone https://github.com/VipinBhardwaj-07/CNN-Image-Classification.git
+python main.py --epochs 5
+python predict.py path/to/a/new_image.jpg
 ```
 
-Go to project folder:
+Use `--dataset PATH` or `--output PATH` to customize training. Prediction accepts multiple image paths and an optional `--model-dir PATH`. The model returns a class label and a score; scores are not calibrated probabilities.
 
-```bash
-cd CNN-Image-Classification
+## Outputs
+
+| Artifact | Purpose |
+|---|---|
+| `classifier.keras` | Saved trained network |
+| `metadata.json` | Ordered class labels, seed and actual training history |
+| `training_curves.png` | Training and validation accuracy/loss |
+
+Real training writes these files to `artifacts/model/`. The smoke test writes separate files to `artifacts/smoke/`, so its model never replaces the real one by default.
+
+## Repository structure
+
+```text
+.
+├── main.py                 # Training entry point
+├── predict.py              # Custom-image prediction
+├── src/                    # CNN, input pipeline and synthetic demo generator
+├── docs/                   # Architecture and original project screenshots
+├── tests/                  # End-to-end smoke checks
+├── .github/workflows/      # Automated CI
+└── requirements.txt
 ```
 
-Install dependencies:
+## Evaluation and limitations
 
-```bash
-pip install -r requirements.txt
-```
+The original cat/dog dataset and trained weights are not distributed in this repository. A random held-out validation split supports experimentation, but a separate unseen, de-duplicated test set is required to establish real-world performance. No animal-classification accuracy is claimed based on the smoke test. The project can be extended with augmentation, transfer learning, an independent test split and a web interface.
 
----
-
-## ▶ Usage
-
-Run training:
-
-```bash
-python main.py
-```
-
-Run prediction:
-
-```bash
-python predict.py
-```
-
----
-
-## 🔮 Future Improvements
-
-- Improve model accuracy
-- Add GUI/Web interface
-- Deploy the model
-- Train on larger dataset
-
----
-
-## 👨‍💻 Author
-
-**Vipin Bhardwaj**
-
-GitHub: https://github.com/VipinBhardwaj-07  
-LinkedIn: https://www.linkedin.com/in/vipin-bhardwaj-55a5a93a9
-
----
-
-⭐ If you like this project, consider giving it a star.
+**Vipin Bhardwaj** · [GitHub](https://github.com/Vipin-07) · [Portfolio](https://vipin-07.github.io/Vipin-portfolio/)

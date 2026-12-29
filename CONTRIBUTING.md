@@ -26,4 +26,4 @@ python -m unittest discover -s tests
 
 ## Privacy and permissions
 
-Use licensed images or the generated shape examples. Smoke metrics are not real cat/dog accuracy; never upload private datasets or unlicensed image collections. This repository does not currently declare an open-source license; ask the maintainer about reuse and contribution terms before redistributing or submitting code. GitHub's public repository viewing/forking terms still apply. No credentials, private records or API keys should be included in any issue or pull request.
+Use licensed images or the generated shape examples. Smoke metrics are not real cat/dog accuracy; never upload private datasets or unlicensed image collections. The original source code is available under the [MIT License](LICENSE), within its defined code-only scope. Project names, branding, screenshots, datasets, model weights, media and other excluded content are not covered. Third-party materials retain their own permissions; contribute only work you have the right to share. No credentials, private records or API keys should be included in any issue or pull request.

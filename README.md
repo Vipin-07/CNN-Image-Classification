@@ -92,3 +92,7 @@ Real training writes these files to `artifacts/model/`. The smoke test writes se
 The original cat/dog dataset and trained weights are not distributed in this repository. A random held-out validation split supports experimentation, but a separate unseen, de-duplicated test set is required to establish real-world performance. No animal-classification accuracy is claimed based on the smoke test. The project can be extended with augmentation, transfer learning, an independent test split and a web interface.
 
 **Vipin Bhardwaj** · [GitHub](https://github.com/Vipin-07) · [Portfolio](https://vipin-07.github.io/Vipin-portfolio/)
+
+## License
+
+The original source code is licensed under the [MIT License](LICENSE) within the explicitly stated code-only scope. Branding, screenshots, datasets, model weights, media, third-party materials and other non-code content are excluded. Third-party components retain their own licenses.

@@ -91,6 +91,14 @@ Real training writes these files to `artifacts/model/`. The smoke test writes se
 
 The original cat/dog dataset and trained weights are not distributed in this repository. A random held-out validation split supports experimentation, but a separate unseen, de-duplicated test set is required to establish real-world performance. No animal-classification accuracy is claimed based on the smoke test. The project can be extended with augmentation, transfer learning, an independent test split and a web interface.
 
+## Contribute
+
+Try the generated-shape smoke test or [help improve the independent test-set evaluation checklist](https://github.com/Vipin-07/CNN-Image-Classification/issues/2).
+
+[Contribution guide](CONTRIBUTING.md) · [Open issues](https://github.com/Vipin-07/CNN-Image-Classification/issues)
+
+If this project has been useful to you, consider starring it on GitHub. Feedback and thoughtful contributions are welcome.
+
 **Vipin Bhardwaj** · [GitHub](https://github.com/Vipin-07) · [Portfolio](https://vipin-07.github.io/Vipin-portfolio/)
 
 ## License
